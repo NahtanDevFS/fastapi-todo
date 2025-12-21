@@ -8,7 +8,7 @@ load_dotenv()
 
 SECRET_KEY = os.environ.get('SECRET_JWT_KEY')
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 30
+ACCESS_TOKEN_EXPIRE_MINUTES = 3000
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 

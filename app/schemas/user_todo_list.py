@@ -11,6 +11,12 @@ class TodoBase(BaseModel):
 class TodoCreate(TodoBase):
     pass
 
+class TodoUpdate(BaseModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+    priority: Optional[int] = None
+    state: Optional[int] = None
+
 class TodoResponse(TodoBase):
     id: int
     user_id: int

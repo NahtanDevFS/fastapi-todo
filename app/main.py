@@ -1,7 +1,9 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from core.database import engine, Base
-from api.v1.endpoints import users_todo, users
+from api.v1 import auth, todos
+from fastapi.middleware.cors import CORSMiddleware
+
 
 #Función para crear las tablas al inicio (solo para desarrollo/pruebas)
 @asynccontextmanager
@@ -12,11 +14,20 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="todo-app API", lifespan=lifespan)
 
-#app = FastAPI()
+origins = [
+    "http://localhost:3000",      
+]
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,         
+    allow_credentials=True,         
+    allow_methods=["*"],           
+    allow_headers=["*"],           
+)
 # Incluir router
-app.include_router(users_todo.router, prefix="/api/v1/users_todo", tags=["items_todo"])
-app.include_router(users.router, prefix="/api/v1/users", tags=["users"])
+app.include_router(todos.router, prefix="/api/v1/todos", tags=["items_todo"])
+app.include_router(auth.router, prefix="/api/v1/auth", tags=["users"])
 
 @app.get("/")
 def read_root():
