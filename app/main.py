@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from core.database import engine, Base
@@ -14,13 +15,10 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="todo-app API", lifespan=lifespan)
 
-origins = [
-    "http://localhost:3000",      
-]
-
+ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,         
+    allow_origins=ALLOWED_ORIGINS,         
     allow_credentials=True,         
     allow_methods=["*"],           
     allow_headers=["*"],           
